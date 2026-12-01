@@ -20,8 +20,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -29,15 +31,14 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project ZIP
-        run: |
-          unzip -o Arrangement_GitHub_Project.zip -d extracted
+        run: unzip -o Arrangement_GitHub_Project.zip -d extracted
 
       - name: Build APK
-        working-directory: extracted/Arrangement_GitHub_Project
+        working-directory: extracted
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Arrangement-APK
-          path: extracted/Arrangement_GitHub_Project/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/app/build/outputs/apk/debug/app-debug.apk
